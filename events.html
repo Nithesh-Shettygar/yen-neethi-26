@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events · YEN NEETHI 2K2VI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body data-page="events">
+<main>
+  <div class="ghost" aria-hidden="true">EVENTS</div>
+  <div class="wrap">
+    <header class="catalog-head">
+      <div class="tag">YEN NEETHI 2K2VI · THE LINEUP</div>
+      <h1 class="big">CHOOSE YOUR<br>ARENA</h1>
+      <p class="lead">Three tracks, one stage. Pick a category to explore its events.</p>
+    </header>
+    <div class="track-switch" role="tablist" aria-label="Event categories"></div>
+    <div class="catalog-bar">
+      <h2 id="track-title" aria-live="polite"></h2>
+      <span id="event-count"></span>
+    </div>
+    <div class="event-grid" id="event-grid" role="tabpanel"></div>
+  </div>
+</main>
+<script src="js/events-data.js"></script>
+<script>
+(() => {
+  const tracks = Object.values(YN.tracks);
+  const switcher = document.querySelector(".track-switch");
+  const grid = document.getElementById("event-grid");
+  const title = document.getElementById("track-title");
+  const count = document.getElementById("event-count");
+  let activeIndex = 0;
+
+  const tabs = tracks.map((track, index) => {
+    const tab = document.createElement("button");
+    tab.className = "track-tab";
+    tab.type = "button";
+    tab.id = `track-${track.code}`;
+    tab.setAttribute("role", "tab");
+    tab.setAttribute("aria-selected", "false");
+    tab.tabIndex = -1;
+    tab.style.setProperty("--track", track.c[0]);
+    tab.innerHTML = `<span class="track-num">0${index + 1}</span><span class="track-name"></span><span class="track-count"></span>`;
+    tab.querySelector(".track-name").textContent = track.name;
+    tab.querySelector(".track-count").textContent = `${YN.events.filter(event => event.track === track.code).length} EVENTS`;
+    tab.addEventListener("click", () => selectTrack(index));
+    tab.addEventListener("keydown", event => {
+      let next = activeIndex;
+      if (event.key === "ArrowRight") next = (activeIndex + 1) % tabs.length;
+      else if (event.key === "ArrowLeft") next = (activeIndex - 1 + tabs.length) % tabs.length;
+      else if (event.key === "Home") next = 0;
+      else if (event.key === "End") next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      tabs[next].focus();
+      selectTrack(next);
+    });
+    switcher.appendChild(tab);
+    return tab;
+  });
+
+  function selectTrack(index) {
+    activeIndex = index;
+    const track = tracks[index];
+    grid.setAttribute("aria-labelledby", `track-${track.code}`);
+    tabs.forEach((tab, tabIndex) => {
+      const selected = tabIndex === index;
+      tab.setAttribute("aria-selected", String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+    });
+    const events = YN.events.filter(event => event.track === track.code);
+    title.textContent = track.name;
+    count.textContent = `${String(events.length).padStart(2, "0")} EVENTS · SELECT TO VIEW DETAILS`;
+    grid.classList.remove("track-panel");
+    void grid.offsetWidth;
+    grid.classList.add("track-panel");
+    grid.replaceChildren(...events.map((event, eventIndex) => {
+      const card = document.createElement("a");
+      card.className = "event-card";
+      card.href = `event.html?e=${encodeURIComponent(event.id)}`;
+      card.style.setProperty("--track", track.c[0]);
+      card.innerHTML = `<span class="event-scene" aria-hidden="true"></span><span class="event-card-top"><span class="event-code"></span><span class="event-index">${String(eventIndex + 1).padStart(2, "0")}</span></span><h3></h3><p></p><span class="event-open">EXPLORE EVENT <span aria-hidden="true">↗</span></span>`;
+      card.querySelector(".event-scene").style.backgroundImage = `url("${YN.eventScene(event)}")`;
+      card.querySelector(".event-code").textContent = event.code;
+      card.querySelector("h3").textContent = event.n;
+      card.querySelector("p").textContent = event.t;
+      return card;
+    }));
+  }
+
+  selectTrack(0);
+})();
+</script>
+<script src="js/site-audio.js"></script>
+<script src="js/nav.js" defer></script>
+<script src="js/footer.js" defer></script>
+<script src="js/transition.js"></script>
+</body>
+</html>
