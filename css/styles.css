@@ -206,7 +206,7 @@ body[data-page="registration"] .meter {top:78px}
 
 /* ===== home.html inline styles ===== */
 body[data-page="home"] {
-    --bg-image: url("./assets/images/bg.jpg");
+    --bg-image: url("../assets/images/bg.jpg");
     --ink: #17122e;        
     --pink: #ff4fa3;       
     --violet: #7a5cc9;
