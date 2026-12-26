@@ -127,7 +127,7 @@
   // ---------- markup ----------
   const nav = document.createElement("header"); nav.id = "yn-nav"; nav.setAttribute("data-nofire", "");
   nav.innerHTML = `
-    <a class="yn-brand" href="${HOME_HREF}" aria-label="YEN NEETHI 2K2VII"><img src="/assets/images/yn-icon.svg" alt=""></a>
+    <a class="yn-brand" href="${HOME_HREF}" aria-label="YEN NEETHI 2K2VII"><img src="assets/images/yn-icon.svg" alt=""></a>
     <nav class="yn-links" aria-label="Main"><span class="yn-hl"></span>${ITEMS.map((it, i) =>
       `<a href="${it.href}" style="--i:${i}"><span>${it.label}</span></a>`).join("")}</nav>
     <div class="yn-tools">

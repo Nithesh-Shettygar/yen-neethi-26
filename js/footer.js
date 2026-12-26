@@ -77,7 +77,7 @@
     <div class="ynf-big" aria-hidden="true">YEN NEETHI 2K2<span class="ynf-year-suffix">VII</span></div>
     <div class="ynf-grid">
       <div>
-        <div class="ynf-logos"><img class="ynf-yen" src="/assets/images/yenepoya_logo_V.svg" alt="Yenepoya"></div>
+        <div class="ynf-logos"><img class="ynf-yen" src="assets/images/yenepoya_logo_V.svg" alt="Yenepoya"></div>
         <p class="ynf-uni">${FOOTER.uniAbout}</p>
         <div class="ynf-btns">
           <a class="ynf-btn" href="mailto:${FOOTER.contact.email}" aria-label="Email us at ${FOOTER.contact.email}">
