@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Registration · YEN NEETHI 2K2VI</title>
+<title>Registration · YEN NEETHI 2K2VII</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -14,16 +14,16 @@
 <main>
   <div class="ghost" aria-hidden="true">JOIN</div>
   <div class="wrap">
-    <div class="tag">YEN NEETHI 2K2VI</div>
+    <div class="tag">YEN NEETHI 2K2VII</div>
     <h1 class="big">REGISTRATION</h1>
-    <p class="lead" style="margin-top:18px">Register as an <b>Individual</b> for a single event, or as a <b>Group</b> chasing the Overall title. Individual entry is any <b>one</b> event with the team size that event needs. Group entry means <b>one</b> core track — Management or Technical, never both — General events are open to everyone. For the <b>Overall title</b>: <b>4 events</b> from your core track plus <b>3 General events</b> are mandatory, and only one team per event is allowed. Entry is ₹<span id="feeTxt"></span> per person.</p>
+    <p class="lead" style="margin-top:18px">Register as an <b>Individual</b> for a single event, or as a <b>Group</b> chasing the Overall title. Individual entry is any <b>one</b> event with the team size that event needs. Group entry means <b>one</b> core track — Management or Technical, never both — General events are open to everyone. For the <b>Overall title</b>: <b>5 events</b> from your core track plus <b>3 General events</b> are mandatory, and only one team per event is allowed. Entry is ₹<span id="feeTxt"></span> per person.</p>
 
     <div class="panel rulesbox" style="margin-top:24px">
       <div class="tag">HOW REGISTRATION WORKS</div>
       <ul>
         <li><b>INDIVIDUAL</b> — one event only. Pick any single event; bring the team size that event needs.</li>
         <li><b>GROUP (OVERALL)</b> — one team chasing the Overall title. Management and Technical are two different tracks and cannot be mixed. General events are common to both tracks.</li>
-        <li><b>OVERALL TITLE</b> — 4 events from your core track (Management or Technical) plus 3 General events are mandatory to qualify.</li>
+        <li><b>OVERALL TITLE</b> — 5 events from your core track (Management or Technical) plus 3 General events are mandatory to qualify.</li>
         <li><b>ONE TEAM PER EVENT</b> — a team registers only one squad for an event; multiple teams for the same event are not allowed.</li>
       </ul>
     </div>
@@ -68,14 +68,16 @@
     <section class="panel" id="pay" aria-live="polite" style="display:none">
       <div class="tag">STEP 5 · PAYMENT</div>
       <h2 class="big" style="font-size:clamp(40px,7vw,80px)">SCAN &amp; PAY</h2>
-      <p class="lead" style="margin-top:18px;font-size:15px">Pay <b id="payShowAmt"></b> using the QR code below, then upload the payment screenshot.</p>
+      <p class="lead" style="margin-top:18px;font-size:15px">Pay <b id="payShowAmt"></b> using the QR code below, then upload the payment screenshot and enter the UTR number.</p>
       <div class="paygrid">
-        <img id="qr" src="assets/images/payment-qr.png" alt="Payment QR code"
+        <img id="qr" src="assets/images/QR.jpeg" alt="Payment QR code"
              onerror="this.outerHTML='<div class=&quot;qrsoon&quot;>QR CODE<br>COMING SOON</div>'">
         <div>
           <label class="f" for="shot">PAYMENT SCREENSHOT</label>
           <input class="in" id="shot" type="file" accept="image/*">
           <div id="shotPrev"></div>
+          <label class="f" for="utr" style="margin-top:14px">UTR NUMBER</label>
+          <input class="in" id="utr" type="text" maxlength="30" autocomplete="off" placeholder="Enter UTR / reference number from your payment app">
         </div>
       </div>
       <label class="paychk" for="paidChk">
@@ -83,7 +85,7 @@
         <span>I have paid the amount of <b id="payChkAmt"></b></span>
       </label>
       <div class="err" id="payErr" role="alert"></div>
-      <div class="acts"><button class="btn" type="button" id="confirmPay" disabled>CONFIRM PAYMENT</button></div>
+      <div class="acts"><button class="btn ghostbtn" type="button" id="backToForm">&#8592; BACK TO FORM</button><button class="btn" type="button" id="confirmPay" disabled>CONFIRM PAYMENT</button></div>
     </section>
   </div>
 </main>
@@ -96,11 +98,19 @@
     <div class="acts"><button class="btn" type="button" id="goHome">GO TO HOME</button></div>
   </div>
 </div>
-<script src="js/events-data.js"></script>
+<script>document.write('<script src="js/events-data.js?v=' + Date.now() + '"><\/script><script src="js/site-content.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (() => {
-  /* ===== BACKEND URL (python app.py running on this machine) ===== */
-  const API_URL = "http://localhost:5002/api/register";
+  /* ===== BACKEND URL: same-origin (server hosting) first, localhost fallback ===== */
+  let API_URL = "/api/register";
+  (async () => {
+    if (location.protocol === "file:") { API_URL = "http://localhost:5003/api/register"; return; }
+    try {
+      const r = await fetch("/api/content", { cache: "no-store" });
+      if (r.ok) return; // backend lives on the same host — keep same-origin
+    } catch (e) { /* fall through */ }
+    API_URL = "http://localhost:5003/api/register";
+  })();
 
   const $ = id => document.getElementById(id), esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
   // keep only digits, drop +91 / 0 prefix, max 10 digits
@@ -297,13 +307,22 @@
       events: picked.map(x => ({ name: x.n, members: members[x.id].map(m => ({ name: m.n.trim(), phone: ph(m.p), email: (m.e || "").trim() })) }))
     };
     $("payShowAmt").textContent = $("payChkAmt").textContent = "₹" + total;
-    $("payErr").textContent = ""; $("shot").value = ""; $("shotPrev").innerHTML = ""; $("paidChk").checked = false; updConfirm();
+    $("payErr").textContent = ""; $("shot").value = ""; $("shotPrev").innerHTML = ""; $("utr").value = ""; $("paidChk").checked = false; updConfirm();
+    document.querySelectorAll(".wrap > *:not(#pay), main .ghost").forEach(el => el.style.display = "none");
     $("pay").style.display = "block"; $("pay").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
   /* ===== payment: CONFIRM enabled only when screenshot uploaded AND "paid" box ticked ===== */
-  function updConfirm() { $("confirmPay").disabled = saving || saved || !($("shot").files[0] && $("paidChk").checked); }
+  const okUtr = () => /^[A-Za-z0-9]{6,30}$/.test($("utr").value.trim());
+  function updConfirm() { $("confirmPay").disabled = saving || saved || !($("shot").files[0] && $("paidChk").checked && okUtr()); }
+  $("utr").addEventListener("input", () => { $("payErr").textContent = ""; updConfirm(); });
   $("paidChk").addEventListener("change", () => { $("payErr").textContent = ""; updConfirm(); });
+  $("backToForm").onclick = () => {
+    if (saved) return;
+    document.querySelectorAll(".wrap > *:not(#pay), main .ghost").forEach(el => el.style.display = "");
+    $("pay").style.display = "none";
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
   let shotURL = "";
   $("shot").addEventListener("change", () => {
     const f = $("shot").files[0];
@@ -317,14 +336,15 @@
     $("shotPrev").replaceChildren(img); updConfirm();
   });
 
-  $("confirmPay").onclick = async () => {
+  $("confirmPay").onclick = async e => { e.stopPropagation();
     const f = $("shot").files[0];
     if (!pending || saving || saved) return;
     if (!f) { $("payErr").textContent = "Upload the payment screenshot first."; return; }
     if (!$("paidChk").checked) { $("payErr").textContent = "Tick the 'I have paid' box first."; return; }
+    if (!okUtr()) { $("payErr").textContent = "Enter the UTR number from your payment app along with the screenshot."; $("utr").focus(); return; }
     saving = true; $("confirmPay").textContent = "SAVING..."; updConfirm(); $("payErr").textContent = "";
     const fd = new FormData();
-    fd.append("data", JSON.stringify({ ...pending, paid: true }));
+    fd.append("data", JSON.stringify({ ...pending, paid: true, utr: $("utr").value.trim() }));
     fd.append("screenshot", f);
     try {
       const res = await fetch(API_URL, { method: "POST", body: fd });
@@ -333,15 +353,31 @@
       saved = true;
       $("popRef").textContent = out.team_id; $("popAmt").textContent = "₹" + out.total;
       $("popWrap").classList.add("show");
+      $("confirmPay").blur();
+      $("backToForm").style.display = "none";
+      try { sessionStorage.setItem("yn-reg-done", JSON.stringify({ team_id: out.team_id, total: out.total })); } catch (e) {}
     } catch (err) {
       $("payErr").textContent = (err instanceof TypeError)
-        ? "Cannot reach the server. Make sure 'python app.py' is running and MySQL is started."
+        ? "Cannot reach the server. Make sure the backend is running (python backend/app.py, port 5003)."
         : err.message;
     } finally {
       saving = false; $("confirmPay").textContent = "CONFIRM PAYMENT"; updConfirm();
     }
   };
-  $("goHome").onclick = () => { location.href = "home.html"; };
+  $("goHome").onclick = () => { try { sessionStorage.removeItem("yn-reg-done"); } catch (e) {} location.href = "home.html"; };
+  $("popWrap").addEventListener("click", e => e.stopPropagation());
+  // if the page reloads after a successful registration, restore the success popup
+  try {
+    const done = JSON.parse(sessionStorage.getItem("yn-reg-done") || "null");
+    if (done && done.team_id) {
+      saved = true;
+      $("popRef").textContent = done.team_id; $("popAmt").textContent = "₹" + done.total;
+      document.querySelectorAll(".wrap > *:not(#pay), main .ghost").forEach(el => el.style.display = "none");
+      $("pay").style.display = "block";
+      $("backToForm").style.display = "none";
+      $("popWrap").classList.add("show");
+    }
+  } catch (e) {}
 })();
 addEventListener("DOMContentLoaded", () => document.querySelectorAll("#yn-nav a[href^='#'],#yn-menu a[href^='#']")
   .forEach(a => a.setAttribute("href", "home.html" + a.getAttribute("href"))));

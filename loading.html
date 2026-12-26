@@ -19,11 +19,11 @@
 <body data-page="loading">
 <div id="vignette"></div>
 <script src="js/site-audio.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="assets/vendor/three/three.min.js"></script>
 <script>
 (() => {
   // ---------- Settings ----------
-  const TEXT = "YEN NEETHI";
+  const TEXT = "SHOW TIME!";
   const DURATION = 3;        // seconds the shooting takes
   const GAP_PX = 15;         // spacing between holes (smaller = more bullets)
   const FLIGHT = 0.04;       // bullet flight time in seconds
@@ -72,7 +72,7 @@
 
   // ===== 2. Three.js scene =====
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.25));
   renderer.localClippingEnabled = true;           // slats vanish into the housing box
   renderer.setClearColor(0x000000, 0);
   document.body.prepend(renderer.domElement);

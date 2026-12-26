@@ -1,4 +1,4 @@
-/* nav.js — self-contained navigation bar for YEN NEETHI 2K2
+/* nav.js — self-contained navigation bar for YEN NEETHI 2K2VII
    Add to any page:  <script src="js/nav.js" defer></script>
    Change the links in ITEMS below. Styles and markup are injected automatically. */
 (() => {
@@ -9,12 +9,25 @@
   const eventId = new URLSearchParams(location.search).get("e");
   const isEventPage = page === "event.html";
   const isEventsPage = page === "events.html";
+  const is3DPage = page === "3d-event.html";
   const isRegistrationPage = page === "registration.html";
-  const isDetailPage = isEventPage || isEventsPage || isRegistrationPage;
+  const isDetailPage = isEventPage || isEventsPage || is3DPage || isRegistrationPage;
   const REG_HREF = isEventPage && eventId
     ? `registration.html?e=${encodeURIComponent(eventId)}`
     : "registration.html";
-  const ITEMS = isDetailPage
+  const ITEMS = is3DPage
+    ? [
+        { label: "← BACK", href: "home.html#events" },
+        { label: "2D EVENTS", href: "events.html" },
+        { label: "HOME", href: HOME_HREF },
+      ]
+    : isEventsPage
+    ? [
+        { label: "← BACK", href: "home.html#events" },
+        { label: "3D EVENTS", href: "3d-event.html" },
+        { label: "HOME", href: HOME_HREF },
+      ]
+    : isDetailPage
     ? [
         {
           label: "← BACK",
@@ -30,7 +43,7 @@
         { label: "Rules",   href: "#rules" },
         { label: "Events",  href: "#events" },
         { label: "Sponsors",href: "#sponsors" },
-        { label: "Contact", href: "#contact" },
+        { label: "Organizers", href: "#contact" },
         { label: "Venue",   href: "#venue" },
       ];
 
@@ -114,7 +127,7 @@
   // ---------- markup ----------
   const nav = document.createElement("header"); nav.id = "yn-nav"; nav.setAttribute("data-nofire", "");
   nav.innerHTML = `
-    <a class="yn-brand" href="${HOME_HREF}" aria-label="YEN NEETHI 2K2VI"><img src="/assets/images/yn-icon.svg" alt=""></a>
+    <a class="yn-brand" href="${HOME_HREF}" aria-label="YEN NEETHI 2K2VII"><img src="/assets/images/yn-icon.svg" alt=""></a>
     <nav class="yn-links" aria-label="Main"><span class="yn-hl"></span>${ITEMS.map((it, i) =>
       `<a href="${it.href}" style="--i:${i}"><span>${it.label}</span></a>`).join("")}</nav>
     <div class="yn-tools">

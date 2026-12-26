@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin Dashboard · YEN NEETHI 2K2VII</title>
+<style>
+  :root { --ink:#111827; --mut:#6b7280; --line:#e5e7eb; --bg:#f8fafc; --card:#ffffff;
+          --acc:#4f46e5; --acc-d:#4338ca; --ok:#047857; --bad:#b91c1c; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font:14px/1.55 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  header.top { position:sticky; top:0; z-index:20; background:#fff; border-bottom:1px solid var(--line);
+               display:flex; align-items:center; gap:12px; padding:12px 20px; }
+  header.top h1 { font-size:18px; margin:0; }
+  header.top h1 small { color:var(--mut); font-weight:400; }
+  header.top .sp { flex:1; }
+  .tabs { display:flex; gap:8px; padding:14px 20px 0; }
+  .tabs button { border:1px solid var(--line); background:#fff; color:var(--ink);
+                 padding:10px 22px; border-radius:10px 10px 0 0; font-size:14px; font-weight:600; cursor:pointer; }
+  .tabs button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  main { padding:18px 20px 120px; max-width:1180px; margin:0 auto; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px;
+          padding:20px; margin-bottom:16px; border-top:4px solid var(--acc); }
+  .card h2 { margin:0 0 6px; font-size:20px; font-weight:800; letter-spacing:-.01em;
+             display:flex; align-items:center; gap:10px; color:var(--ink); }
+  .card h2 .step { display:inline-flex; align-items:center; justify-content:center;
+             min-width:32px; height:32px; padding:0 9px; border-radius:10px; flex:none;
+             background:var(--acc); color:#fff; font-size:15px; font-weight:800; }
+  .card p.hint { margin:0 0 14px; color:var(--mut); font-size:13px; }
+  .cardhead { display:flex; align-items:center; gap:10px; }
+  .cardhead h2 { flex:1; }
+  label.f { display:block; font-size:12px; font-weight:700; letter-spacing:.06em; color:#374151; margin:12px 0 4px; }
+  input.in, select.in, textarea.in { width:100%; border:1px solid var(--line); border-radius:8px;
+      padding:9px 11px; font:inherit; background:#fff; color:var(--ink); }
+  textarea.in { min-height:76px; resize:vertical; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:0 14px; }
+  .grid3 { display:grid; grid-template-columns:1fr 1fr 1fr; gap:0 14px; }
+  .grid4 { display:grid; grid-template-columns:repeat(4,1fr); gap:0 14px; }
+  @media (max-width:760px){ .grid2,.grid3,.grid4{ grid-template-columns:1fr; } }
+  .rowline { display:flex; gap:8px; align-items:center; }
+  .rowline .in { flex:1; }
+  button.btn { background:var(--acc); color:#fff; border:0; border-radius:8px;
+               padding:10px 18px; font:inherit; font-weight:600; cursor:pointer; }
+  button.btn:hover { background:var(--acc-d); }
+  button.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); border-radius:8px;
+                 padding:8px 14px; font:inherit; cursor:pointer; }
+  button.ghost:hover { border-color:var(--ink); }
+  button.danger { background:#fff; color:var(--bad); border:1px solid #fecaca; border-radius:8px;
+                  padding:8px 14px; font:inherit; cursor:pointer; }
+  table.data { width:100%; border-collapse:collapse; font-size:13px; }
+  table.data th, table.data td { border:1px solid var(--line); padding:7px 9px; text-align:left; vertical-align:top; }
+  table.data th { background:#f1f5f9; font-size:11px; letter-spacing:.05em; }
+  table.data tr:nth-child(even) td { background:#fafafa; }
+  .evrow { border:1px solid var(--line); border-radius:10px; padding:12px; margin-bottom:12px; background:#fff; }
+  details.evrow summary { display:flex; align-items:center; gap:10px; cursor:pointer;
+      list-style:none; font-size:15px; font-weight:700; }
+  details.evrow summary::-webkit-details-marker { display:none; }
+  details.evrow summary .trk { font-size:11px; font-weight:800; letter-spacing:.06em;
+      background:#eef2ff; color:var(--acc-d); border-radius:6px; padding:3px 8px; }
+  details.evrow summary .thm { font-weight:400; color:var(--mut); }
+  details.evrow summary .sp { flex:1; }
+  .savebar { position:fixed; left:0; right:0; bottom:0; background:#fff; border-top:1px solid var(--line);
+              padding:12px 20px; display:flex; gap:12px; align-items:center;
+              box-shadow:0 -6px 24px rgba(17,24,39,.08); }
+  .savebar .msg { font-size:13px; }
+  .msg.ok { color:var(--ok); } .msg.bad { color:var(--bad); }
+  .statgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px; }
+  @media (max-width:760px){ .statgrid{ grid-template-columns:1fr 1fr; } }
+  .stat { background:#fff; border:1px solid var(--line); border-radius:12px; padding:14px; }
+  .stat small { color:var(--mut); font-size:11px; font-weight:700; letter-spacing:.08em; }
+  .stat b { display:block; font-size:26px; margin-top:4px; }
+  .evgrid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+  @media (max-width:760px){ .evgrid{ grid-template-columns:1fr 1fr; } }
+  .evbox { background:#f8fafc; border:1px solid var(--line); border-radius:10px; padding:12px 14px; }
+  .evbox b { display:block; font-size:14px; }
+  .evbox small { display:block; color:var(--mut); font-size:11px; margin:2px 0 6px; min-height:15px; }
+  .evbox .n { font-size:20px; font-weight:800; }
+  .evbox .n span { font-size:12px; font-weight:600; color:var(--mut); }
+  .evbox.zero { opacity:.65; }
+  .evbox.old { border-style:dashed; background:#fffbeb; }
+  .imgprev { max-height:120px; max-width:100%; border:1px solid var(--line); border-radius:8px; background:#f1f5f9; }
+  #login { position:fixed; inset:0; background:var(--bg); z-index:50;
+           display:flex; align-items:center; justify-content:center; padding:20px; }
+  #login .box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:28px; width:340px; }
+  #login h2 { margin:0 0 6px; } #login p { color:var(--mut); font-size:13px; margin:0 0 12px; }
+  #login .err { color:var(--bad); font-size:13px; min-height:20px; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>Admin Dashboard <small>· YEN NEETHI 2K2VII</small></h1>
+  <span class="sp"></span>
+  <span id="apiState" style="font-size:12px;color:#6b7280"></span>
+  <button class="ghost" id="logoutBtn" type="button">Log out</button>
+</header>
+
+<div id="login">
+  <div class="box">
+    <h2>Admin login</h2>
+    <p>Enter the admin password (default <b>admin123</b> — set <b>YN_ADMIN_PASSWORD</b> on the server to change it).</p>
+    <label class="f" for="pw">PASSWORD</label>
+    <input class="in" id="pw" type="password" autocomplete="current-password">
+    <label class="f" for="apiBase">BACKEND URL <span style="font-weight:400">(only if backend is on another host)</span></label>
+    <input class="in" id="apiBase" placeholder="https://your-backend-host:5003" autocomplete="url">
+    <div class="err" id="loginErr"></div>
+    <button class="btn" id="loginBtn" type="button" style="width:100%">Log in</button>
+  </div>
+</div>
+
+<nav class="tabs">
+  <button id="tabW" class="on" type="button">Website</button>
+  <button id="tabR" type="button">Responses</button>
+</nav>
+
+<main>
+  <!-- ================= WEBSITE ================= -->
+  <section id="secW">
+    <div class="card">
+      <h2><span class="step">1</span> Home Screen Content</h2>
+      <p class="hint">Fest name, tagline, date, sponsor email and the contact cards shown on the home page.</p>
+      <div class="grid3">
+        <div><label class="f">FEST NAME</label><input class="in" id="s_heroN"></div>
+        <div><label class="f">TAGLINE</label><input class="in" id="s_heroT"></div>
+        <div><label class="f">DATE TEXT</label><input class="in" id="s_date"></div>
+      </div>
+      <div class="grid2">
+        <div><label class="f">SPONSOR EMAIL (HOME PAGE)</label><input class="in" id="t_semail"></div>
+        <div><label class="f">HOME INTRO LINE</label><input class="in" id="t_introSub"></div>
+      </div>
+      <label class="f">CONTACT CARDS (HOME PAGE)</label>
+      <div id="ccards"></div>
+    </div>
+
+    <div class="card">
+      <div class="cardhead">
+        <h2><span class="step">2</span> About &amp; Fest Rules</h2>
+      </div>
+      <p class="hint">The 3 About cards and the Rules &amp; Regulations list on the home page. You can add or delete rows.</p>
+      <label class="f">ABOUT CARDS</label>
+      <div id="aboutCards"></div>
+      <button class="ghost" id="addAbout" type="button" style="margin-top:10px">+ Add about card</button>
+      <label class="f" style="margin-top:18px">FEST RULES</label>
+      <div id="festRules"></div>
+      <button class="ghost" id="addFrule" type="button" style="margin-top:10px">+ Add rule</button>
+    </div>
+
+    <div class="card">
+      <div class="cardhead">
+        <h2><span class="step">3</span> Events</h2>
+        <button class="ghost" id="expAll" type="button">Expand all</button>
+        <button class="ghost" id="colAll" type="button">Collapse all</button>
+      </div>
+      <p class="hint">Event names, themes, team sizes, rounds, about and rules. Saving rewrites the live event lineup everywhere.</p>
+      <div id="events"></div>
+      <button class="ghost" id="addEvent" type="button">+ Add event</button>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">4</span> Registration Page &amp; Overall Rules</h2>
+      <p class="hint">Entry fee, Overall-title qualification and the registration page text.</p>
+      <div class="grid4">
+        <div><label class="f">FEE PER PERSON (₹)</label><input class="in" id="s_fee" type="number" min="1"></div>
+        <div><label class="f">CORE EVENTS FOR OVERALL</label><input class="in" id="s_core" type="number" min="1" max="12"></div>
+        <div><label class="f">GENERAL EVENTS FOR OVERALL</label><input class="in" id="s_gen" type="number" min="1" max="12"></div>
+        <div><label class="f">MAX TEAM SIZE</label><input class="in" id="s_max" type="number" min="1" max="12"></div>
+      </div>
+      <label class="f">INTRO PARAGRAPH (HTML ALLOWED)</label>
+      <textarea class="in" id="t_lead" style="min-height:110px"></textarea>
+      <div id="rules"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">5</span> Footer</h2>
+      <p class="hint">Footer tagline, university text, email and address.</p>
+      <label class="f">FOOTER TAGLINE</label><input class="in" id="t_ftag">
+      <label class="f">FOOTER ABOUT (UNIVERSITY)</label><textarea class="in" id="t_fabout"></textarea>
+      <label class="f">FOOTER CREDIT LINE</label><input class="in" id="t_fcredit">
+      <label class="f">FOOTER EMAIL</label><input class="in" id="t_femail">
+      <label class="f">INSTAGRAM HANDLE</label><input class="in" id="t_finst" placeholder="@yourfesthandle">
+      <label class="f">INSTAGRAM LINK</label><input class="in" id="t_finsturl" placeholder="https://instagram.com/yourfesthandle">
+      <label class="f">FOOTER ADDRESS (ONE PER LINE)</label><textarea class="in" id="t_faddr"></textarea>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">6</span> Images &amp; Brochure</h2>
+      <p class="hint">Upload or replace images and the fest brochure PDF. The button is shown on the home page after a brochure is uploaded.</p>
+      <div class="grid2" id="images"></div>
+    </div>
+
+    <div class="card">
+      <h2><span class="step">7</span> Sponsors Section</h2>
+      <p class="hint">Show or hide the sponsors section on the home page, edit tier titles and upload logos. Add new tiers (titles) and logos anytime.</p>
+      <label class="f"><input type="checkbox" id="sp_enabled"> ENABLE SPONSORS SECTION ON HOME PAGE</label>
+      <label class="f" style="margin-top:14px">SECTION HEADING</label><input class="in" id="sp_heading" placeholder="OUR SPONSORS">
+      <div id="sponsors" style="margin-top:14px"></div>
+      <button class="ghost" id="addTier" type="button" style="margin-top:10px">+ Add title / tier</button>
+    </div>
+  </section>
+
+  <!-- ================= RESPONSES ================= -->
+  <section id="secR" hidden>
+    <div class="card">
+      <h2>Overview</h2>
+      <p class="hint">Live from the registration database. <button class="ghost" id="refreshBtn" type="button">Refresh</button></p>
+      <div class="statgrid">
+        <div class="stat"><small>TEAMS</small><b id="stTeams">–</b></div>
+        <div class="stat"><small>STUDENTS</small><b id="stStudents">–</b></div>
+        <div class="stat"><small>AMOUNT (₹)</small><b id="stAmount">–</b></div>
+        <div class="stat"><small>OVERALL ELIGIBLE</small><b id="stElig">–</b></div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Registrations per event</h2>
+      <p class="hint">All 16 official events — 0 when nobody registered yet. Dashed boxes are old names found in the database.</p>
+      <div class="evgrid" id="perEvent"></div>
+    </div>
+    <div class="card">
+      <h2>Registrations per college</h2>
+      <table class="data"><thead><tr><th>College</th><th>Teams</th><th>Students</th><th>Amount (₹)</th></tr></thead>
+      <tbody id="perCollege"><tr><td colspan="4">–</td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Teams table</h2>
+      <p class="hint"><input class="in" id="qTeams" placeholder="Search…" style="max-width:280px">
+      <button class="ghost" data-exp="teams" type="button">Download CSV</button></p>
+      <div style="overflow:auto"><table class="data"><thead><tr>
+        <th>Team ID</th><th>College</th><th>Type</th><th>Overall</th><th>Leader phone</th><th>Email</th><th>Events</th><th>Students</th><th>Amount</th><th>Status</th><th>Created</th>
+      </tr></thead><tbody id="tblTeams"><tr><td colspan="11">–</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Students table</h2>
+      <p class="hint"><input class="in" id="qStudents" placeholder="Search…" style="max-width:280px">
+      <button class="ghost" data-exp="students" type="button">Download CSV</button></p>
+      <div style="overflow:auto"><table class="data"><thead><tr>
+        <th>ID</th><th>Team ID</th><th>College</th><th>Team leader</th><th>Event</th><th>Student</th><th>Phone</th><th>Email</th>
+      </tr></thead><tbody id="tblStudents"><tr><td colspan="8">–</td></tr></tbody></table></div>
+    </div>
+    <div class="card">
+      <h2>Payments table</h2>
+      <p class="hint"><input class="in" id="qPayments" placeholder="Search…" style="max-width:280px">
+      <button class="ghost" data-exp="payments" type="button">Download CSV</button></p>
+      <div style="overflow:auto"><table class="data"><thead><tr>
+        <th>ID</th><th>Team ID</th><th>College</th><th>Screenshot</th><th>UTR Number</th><th>Events</th><th>Students</th><th>Amount</th><th>Status</th><th>Paid at</th>
+      </tr></thead><tbody id="tblPayments"><tr><td colspan="10">–</td></tr></tbody></table></div>
+    </div>
+  </section>
+</main>
+
+<div class="savebar" id="savebar">
+  <button class="btn" id="saveBtn" type="button">Save website</button>
+  <span class="msg" id="saveMsg"></span>
+</div>
+
+<script>
+(() => {
+  // Backend base: same-origin when the site is served over http(s),
+  // falling back to localhost:5003 (e.g. VS Code Live Server + `python backend/app.py`).
+  let API = "";
+  async function detectApi() {
+    const manual = apiBase.get().replace(/\/$/, "");
+    if (manual) { API = manual; return; }
+    if (location.protocol === "file:") { API = "http://localhost:5003"; return; }
+    try {
+      const r = await fetch("/api/content", { cache: "no-store" });
+      if (r.ok) { API = ""; return; }
+    } catch (e) { /* fall through */ }
+    API = "http://localhost:5003";
+  }
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  let CONTENT = null;
+  const pw = {
+    get() { return sessionStorage.getItem("yn_admin_pw") || ""; },
+    set(v) { sessionStorage.setItem("yn_admin_pw", v); },
+    clear() { sessionStorage.removeItem("yn_admin_pw"); }
+  };
+  const apiBase = {
+    get() { return sessionStorage.getItem("yn_admin_api") || ""; },
+    set(v) { sessionStorage.setItem("yn_admin_api", v); },
+    clear() { sessionStorage.removeItem("yn_admin_api"); }
+  };
+
+  async function api(path, opts = {}) {
+    let r;
+    try {
+      r = await fetch(API + path, {
+        ...opts,
+        headers: { "X-Admin-Password": pw.get(), ...(opts.headers || {}) }
+      });
+    } catch (e) {
+      throw new Error("Cannot reach the backend" + (API ? " at " + API : "") +
+        ". Start it with: python backend/app.py (port 5003), or set BACKEND URL above.");
+    }
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.error || ("Request failed (" + r.status + ")"));
+    if (j.ok === false) throw new Error(j.error || "Request failed");
+    return j;
+  }
+
+  /* ---------- login ---------- */
+  async function tryLogin(silent) {
+    if (!pw.get()) { if (!silent) $("login").hidden = false; return false; }
+    try {
+      await api("/api/admin/check");
+      $("login").hidden = true;
+      return true;
+    } catch (e) {
+      if (!silent) $("loginErr").textContent = e.message;
+      else pw.clear();
+      $("login").hidden = false;
+      return false;
+    }
+  }
+  $("loginBtn").onclick = async () => {
+    pw.set($("pw").value);
+    const manual = $("apiBase").value.trim().replace(/\/$/, "");
+    if (manual) apiBase.set(manual); else apiBase.clear();
+    await detectApi();
+    $("loginErr").textContent = "";
+    if (await tryLogin(false)) boot();
+  };
+  $("pw").addEventListener("keydown", e => { if (e.key === "Enter") $("loginBtn").click(); });
+  $("logoutBtn").onclick = () => { pw.clear(); location.reload(); };
+
+  /* ---------- tabs ---------- */
+  $("tabW").onclick = () => { $("tabW").classList.add("on"); $("tabR").classList.remove("on");
+    $("secW").hidden = false; $("secR").hidden = true; $("savebar").hidden = false; };
+  $("tabR").onclick = () => { $("tabR").classList.add("on"); $("tabW").classList.remove("on");
+    $("secR").hidden = false; $("secW").hidden = true; $("savebar").hidden = true; loadResponses(); };
+
+  /* ---------- website form ---------- */
+
+  function eventRow(e = {}) {
+    e = { track: "T", name: "", theme: "", min: 1, max: 1, rounds: [], about: "", rules: [],
+      faculty: { n: "", p: "" },
+      students: [{ n: "", p: "" }, { n: "", p: "" }], ...e };
+    const fac = e.faculty || {}, st0 = (e.students || [])[0] || {}, st1 = (e.students || [])[1] || {};
+    const d = document.createElement("details");
+    d.className = "evrow";
+    d.innerHTML = `
+      <summary><span class="trk" data-sum="track">T</span>
+        <span data-sum="name">New event</span><span class="thm" data-sum="theme"></span>
+        <span class="sp"></span><button class="danger" type="button">Delete</button></summary>
+      <div class="grid4" style="margin-top:10px">
+        <div><label class="f">TRACK</label><select class="in" data-k="track">
+          <option value="T">T · Technical</option><option value="M">M · Management</option><option value="G">G · General</option></select></div>
+        <div><label class="f">EVENT NAME</label><input class="in" data-k="name" value="${esc(e.name)}"></div>
+        <div><label class="f">THEME NAME</label><input class="in" data-k="theme" value="${esc(e.theme)}"></div>
+        <div class="rowline" style="gap:14px"><div style="flex:1"><label class="f">MIN</label><input class="in" data-k="min" type="number" min="1" max="12" value="${e.min}"></div>
+        <div style="flex:1"><label class="f">MAX</label><input class="in" data-k="max" type="number" min="1" max="12" value="${e.max}"></div></div>
+      </div>
+      <label class="f">ROUNDS (ONE PER LINE)</label><textarea class="in" data-k="rounds">${esc((e.rounds || []).join("\n"))}</textarea>
+      <label class="f">ABOUT</label><textarea class="in" data-k="about">${esc(e.about || "")}</textarea>
+      <label class="f">RULES (ONE PER LINE)</label><textarea class="in" data-k="rules">${esc((e.rules || []).join("\n"))}</textarea>
+      <label class="f">FACULTY COORDINATOR</label>
+      <div class="grid2">
+        <div><label class="f">NAME</label><input class="in" data-k="facN" value="${esc(fac.n || "")}"></div>
+        <div><label class="f">PHONE</label><input class="in" data-k="facP" value="${esc(fac.p || "")}"></div></div>
+      <label class="f">STUDENT COORDINATOR 1</label>
+      <div class="grid2">
+        <div><label class="f">NAME</label><input class="in" data-k="s1N" value="${esc(st0.n || "")}"></div>
+        <div><label class="f">PHONE</label><input class="in" data-k="s1P" value="${esc(st0.p || "")}"></div></div>
+      <label class="f">STUDENT COORDINATOR 2</label>
+      <div class="grid2">
+        <div><label class="f">NAME</label><input class="in" data-k="s2N" value="${esc(st1.n || "")}"></div>
+        <div><label class="f">PHONE</label><input class="in" data-k="s2P" value="${esc(st1.p || "")}"></div></div>`;
+    d.querySelector('[data-k="track"]').value = e.track || "T";
+    const upd = () => {
+      d.querySelector('[data-sum="track"]').textContent = d.querySelector('[data-k="track"]').value;
+      d.querySelector('[data-sum="name"]').textContent = d.querySelector('[data-k="name"]').value.trim() || "New event";
+      const th = d.querySelector('[data-k="theme"]').value.trim();
+      d.querySelector('[data-sum="theme"]').textContent = th ? "· " + th : "";
+    };
+    d.querySelectorAll('[data-k="name"],[data-k="theme"],[data-k="track"]').forEach(el =>
+      el.addEventListener("input", upd));
+    upd();
+    d.querySelector(".danger").onclick = (ev) => {
+      ev.preventDefault(); ev.stopPropagation();
+      if (confirm("Delete this event?")) d.remove();
+    };
+    return d;
+  }
+  $("addEvent").onclick = () => { const r = eventRow(); r.open = true; $("events").appendChild(r); };
+  $("expAll").onclick = () => document.querySelectorAll("#events details").forEach(x => x.open = true);
+  $("colAll").onclick = () => document.querySelectorAll("#events details").forEach(x => x.open = false);
+
+  function ruleRow(r = ["", ""]) {
+    const d = document.createElement("div");
+    d.className = "grid2";
+    d.innerHTML = `<div><label class="f">BOLD LEAD</label><input class="in" data-k="b" value="${esc(r[0])}"></div>
+      <div><label class="f">REST</label><input class="in" data-k="t" value="${esc(r[1])}"></div>`;
+    return d;
+  }
+  function ccardRow(c = { tag: "", name: "", desc: "", phone: "" }) {    const d = document.createElement("div");
+    d.className = "evrow";
+    d.innerHTML = `<div class="grid2">
+      <div><label class="f">TAG</label><input class="in" data-k="tag" value="${esc(c.tag)}"></div>
+      <div><label class="f">NAME</label><input class="in" data-k="name" value="${esc(c.name)}"></div></div>
+      <label class="f">DESCRIPTION</label><textarea class="in" data-k="desc">${esc(c.desc)}</textarea>
+      <label class="f">PHONE</label><input class="in" data-k="phone" value="${esc(c.phone)}">`;
+    return d;
+  }
+  function aboutRow(c = { tag: "", title: "", text: "" }) {
+    const d = document.createElement("div");
+    d.className = "evrow";
+    d.innerHTML = `<div class="grid2">
+      <div><label class="f">TAG</label><input class="in" data-k="tag" value="${esc(c.tag)}"></div>
+      <div><label class="f">TITLE</label><input class="in" data-k="title" value="${esc(c.title)}"></div></div>
+      <label class="f">TEXT</label><textarea class="in" data-k="text" style="min-height:90px">${esc(c.text)}</textarea>
+      <div style="margin-top:8px"><button class="danger" type="button">Delete card</button></div>`;
+    d.querySelector(".danger").onclick = () => { if (confirm("Delete this about card?")) d.remove(); };
+    return d;
+  }
+  function fruleRow(r = { t: "", d: "" }) {
+    const d = document.createElement("div");
+    d.className = "evrow";
+    d.innerHTML = `<label class="f">RULE TITLE</label><input class="in" data-k="t" value="${esc(r.t)}">
+      <label class="f">RULE TEXT</label><textarea class="in" data-k="d">${esc(r.d)}</textarea>
+      <div style="margin-top:8px"><button class="danger" type="button">Delete rule</button></div>`;
+    d.querySelector(".danger").onclick = () => { if (confirm("Delete this rule?")) d.remove(); };
+    return d;
+  }
+  $("addAbout").onclick = () => $("aboutCards").appendChild(aboutRow());
+  $("addFrule").onclick = () => $("festRules").appendChild(fruleRow());
+
+  const IMG_SLOTS = [
+    ["paymentQr", "Payment QR (registration page)"],
+    ["ynLogo", "Fest logo (yn-logo)"],
+    ["yenepoyaLogo", "Yenepoya logo (home)"],
+    ["yenepoyaLogoV", "Yenepoya logo (footer)"],
+    ["brochure", "Fest brochure PDF"],
+  ];
+  function renderImages(im) {
+    $("images").innerHTML = "";
+    IMG_SLOTS.forEach(([kind, label]) => {
+      const d = document.createElement("div");
+      const cur = (im && im[kind]) || "";
+      d.innerHTML = `<label class="f">${label}</label>
+        <div>${cur ? (kind === "brochure" ? `<a href="${API + "/" + cur}" target="_blank" rel="noopener">View current brochure PDF</a>` : `<img class="imgprev" src="${API + "/" + cur}" alt="">`) : `<span style="color:#6b7280">No ${kind === 'brochure' ? 'brochure PDF' : 'image'} uploaded yet</span>`}</div>
+        <div class="rowline" style="margin-top:8px"><input type="file" accept="${kind === 'brochure' ? 'application/pdf,.pdf' : 'image/*'}">
+        <button class="ghost" type="button">${kind === 'brochure' ? (cur ? 'Replace brochure PDF' : 'Upload brochure PDF') : 'Upload'}</button></div>
+        ${kind === 'brochure' ? '<small style="display:block;color:#6b7280;margin-top:6px">PDF only, up to 10 MB</small>' : ''}
+        <div class="msg" style="font-size:12px"></div>`;
+      const file = d.querySelector("input"), msg = d.querySelector(".msg");
+      d.querySelector("button").onclick = async () => {
+        if (!file.files[0]) { msg.textContent = "Choose a file first."; return; }
+        msg.textContent = "Uploading…";
+        const fd = new FormData();
+        fd.append("kind", kind); fd.append("image", file.files[0]);
+        try {
+          const j = await api("/api/admin/upload-image", { method: "POST", body: fd });
+          CONTENT.images[kind] = j.url;
+          msg.textContent = "Uploaded ✓ (" + j.url + ")";
+          renderImages(CONTENT.images);
+        } catch (e) { msg.textContent = e.message; }
+      };
+      $("images").appendChild(d);
+    });
+  }
+
+  function sponsorLogoRow(logo = { name: "", url: "", file: "" }) {
+    const d = document.createElement("div");
+    d.className = "rowline"; d.style.marginTop = "8px"; d.style.flexWrap = "wrap";
+    d._data = { name: logo.name || "", url: logo.url || "", file: logo.file || "" };
+    d.innerHTML = `
+      <input class="in" data-k="name" placeholder="Sponsor name" value="${esc(d._data.name)}" style="flex:1 1 150px">
+      <input class="in" data-k="url" placeholder="Link URL (optional)" value="${esc(d._data.url)}" style="flex:1 1 180px">
+      <input type="file" accept="image/*" style="flex:0 1 170px">
+      <button class="ghost" type="button">Upload</button>
+      <button class="danger" type="button">✕</button>
+      <span class="msg" style="font-size:12px"></span>
+      <img class="imgprev sp-prev" alt="" style="max-height:44px" ${d._data.file ? "" : "hidden"} src="${d._data.file ? API + "/" + esc(d._data.file) : ""}">`;
+    const msg = d.querySelector(".msg"), prev = d.querySelector(".sp-prev"), fileInp = d.querySelector("input[type=file]");
+    d.querySelector("button.ghost").onclick = async () => {
+      if (!fileInp.files[0]) { msg.textContent = "Choose a file first."; return; }
+      msg.textContent = "Uploading…";
+      const fd = new FormData();
+      fd.append("image", fileInp.files[0]);
+      try {
+        const j = await api("/api/admin/upload-sponsor", { method: "POST", body: fd });
+        d._data.file = j.url;
+        prev.src = API + "/" + j.url; prev.hidden = false;
+        msg.textContent = "Uploaded ✓ saving…";
+        saveWebsite();
+      } catch (e) { msg.textContent = e.message; }
+    };
+    d.querySelector("button.danger").onclick = () => d.remove();
+    return d;
+  }
+  function sponsorTierRow(tier = { title: "", logos: [] }) {
+    const d = document.createElement("div");
+    d.className = "evrow";
+    d.innerHTML = `
+      <div class="rowline">
+        <input class="in" data-k="tierTitle" placeholder="Tier title, e.g. TITLE SPONSOR" value="${esc(tier.title || "")}" style="font-weight:700">
+        <button class="danger sp-del-tier" type="button">Delete title</button>
+      </div>
+      <div class="sp-logos"></div>
+      <button class="ghost sp-add-logo" type="button" style="margin-top:10px">+ Add logo</button>`;
+    const wrap = d.querySelector(".sp-logos");
+    (tier.logos || []).forEach(l => wrap.appendChild(sponsorLogoRow(l)));
+    d.querySelector(".sp-add-logo").onclick = () => wrap.appendChild(sponsorLogoRow());
+    d.querySelector(".sp-del-tier").onclick = () => { if (confirm("Delete this tier and its logos?")) d.remove(); };
+    return d;
+  }
+  $("addTier").onclick = () => $("sponsors").appendChild(sponsorTierRow());
+
+  function renderAll(c) {
+    CONTENT = c;
+    $("s_fee").value = c.settings.fee; $("s_date").value = c.settings.date;
+    $("s_core").value = c.settings.championCore; $("s_gen").value = c.settings.championGeneral;
+    $("s_heroN").value = c.settings.heroN; $("s_heroT").value = c.settings.heroT;
+    $("s_max").value = c.settings.maxPeople;
+    $("events").innerHTML = "";
+    c.events.forEach(x => $("events").appendChild(eventRow(x)));
+    $("t_lead").value = c.texts.registrationLead || "";
+    $("rules").innerHTML = "";
+    (c.texts.registrationRules || []).forEach(r => $("rules").appendChild(ruleRow(r)));
+    $("t_ftag").value = c.texts.footerTagline || ""; $("t_fabout").value = c.texts.footerUniAbout || "";
+    $("t_fcredit").value = c.texts.footerCredit || "";
+    $("t_femail").value = c.texts.footerEmail || ""; $("t_semail").value = c.texts.sponsorEmail || "";
+    $("t_introSub").value = c.texts.introSub || "";
+    $("t_finst").value = c.texts.footerInstagram || ""; $("t_finsturl").value = c.texts.footerInstagramUrl || "";
+    $("t_faddr").value = (c.texts.footerAddress || []).join("\n");
+    $("ccards").innerHTML = "";
+    (c.texts.contactCards || []).forEach(x => $("ccards").appendChild(ccardRow(x)));
+    $("aboutCards").innerHTML = "";
+    (c.texts.aboutCards || []).forEach(x => $("aboutCards").appendChild(aboutRow(x)));
+    $("festRules").innerHTML = "";
+    (c.texts.festRules || []).forEach(x => $("festRules").appendChild(fruleRow(x)));
+    renderImages(c.images);
+    const sp = c.texts.sponsors || { enabled: true, heading: "", tiers: [] };
+    $("sp_enabled").checked = sp.enabled !== false;
+    $("sp_heading").value = sp.heading || "";
+    $("sponsors").innerHTML = "";
+    (sp.tiers || []).forEach(t => $("sponsors").appendChild(sponsorTierRow(t)));
+  }
+
+  const lines = v => String(v).split("\n").map(s => s.trim()).filter(Boolean);
+  function collect() {
+    const c = JSON.parse(JSON.stringify(CONTENT));
+    c.settings = { fee: +$("s_fee").value, date: $("s_date").value.trim(),
+      championCore: +$("s_core").value, championGeneral: +$("s_gen").value,
+      heroN: $("s_heroN").value.trim(), heroT: $("s_heroT").value.trim(),
+      maxPeople: +$("s_max").value };
+    c.events = [...$("events").children].map(d => ({
+      track: d.querySelector('[data-k="track"]').value,
+      name: d.querySelector('[data-k="name"]').value.trim(),
+      theme: d.querySelector('[data-k="theme"]').value.trim(),
+      min: +d.querySelector('[data-k="min"]').value, max: +d.querySelector('[data-k="max"]').value,
+      rounds: lines(d.querySelector('[data-k="rounds"]').value),
+      about: d.querySelector('[data-k="about"]').value.trim(),
+      rules: lines(d.querySelector('[data-k="rules"]').value),
+      faculty: { n: d.querySelector('[data-k="facN"]').value.trim(), p: d.querySelector('[data-k="facP"]').value.trim() },
+      students: [
+        { n: d.querySelector('[data-k="s1N"]').value.trim(), p: d.querySelector('[data-k="s1P"]').value.trim() },
+        { n: d.querySelector('[data-k="s2N"]').value.trim(), p: d.querySelector('[data-k="s2P"]').value.trim() },
+      ] }));
+    c.texts = { registrationLead: $("t_lead").value,
+      registrationRules: [...$("rules").children].map(d => [d.querySelector('[data-k="b"]').value, d.querySelector('[data-k="t"]').value]),
+      footerTagline: $("t_ftag").value, footerUniAbout: $("t_fabout").value,
+      footerCredit: $("t_fcredit").value,
+      footerEmail: $("t_femail").value, sponsorEmail: $("t_semail").value,
+      introSub: $("t_introSub").value.trim(),
+      footerInstagram: $("t_finst").value.trim(), footerInstagramUrl: $("t_finsturl").value.trim(),
+      sponsors: {
+        enabled: $("sp_enabled").checked,
+        heading: $("sp_heading").value.trim(),
+        tiers: [...$("sponsors").children].map(tier => ({
+          title: tier.querySelector('[data-k="tierTitle"]').value.trim(),
+          logos: [...tier.querySelectorAll(".sp-logos > div")].map(row => ({
+            name: row.querySelector('[data-k="name"]').value.trim(),
+            url: row.querySelector('[data-k="url"]').value.trim(),
+            file: row._data.file || ""
+          }))
+        }))
+      },
+      footerAddress: lines($("t_faddr").value),
+      contactCards: [...$("ccards").children].map(d => ({
+        tag: d.querySelector('[data-k="tag"]').value, name: d.querySelector('[data-k="name"]').value,
+        desc: d.querySelector('[data-k="desc"]').value, phone: d.querySelector('[data-k="phone"]').value })),
+      aboutCards: [...$("aboutCards").children].map(d => ({
+        tag: d.querySelector('[data-k="tag"]').value, title: d.querySelector('[data-k="title"]').value,
+        text: d.querySelector('[data-k="text"]').value })),
+      festRules: [...$("festRules").children].map(d => ({
+        t: d.querySelector('[data-k="t"]').value, d: d.querySelector('[data-k="d"]').value })) };
+    return c;
+  }
+
+  async function saveWebsite() {
+    const m = $("saveMsg");
+    m.className = "msg"; m.textContent = "Saving…";
+    try {
+      await api("/api/admin/content", { method: "POST",
+        headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()) });
+      m.className = "msg ok"; m.textContent = "Saved ✓ — live on the website now.";
+      const fresh = await api("/api/content");
+      renderAll(fresh);
+    } catch (e) { m.className = "msg bad"; m.textContent = e.message; }
+  }
+  $("saveBtn").onclick = saveWebsite;
+
+  /* ---------- responses ---------- */
+  function fillTable(tbodyId, rows, cols, linkShot) {
+    const tb = $(tbodyId);
+    if (!rows.length) { tb.innerHTML = `<tr><td colspan="${cols.length}">No rows yet.</td></tr>`; return; }
+    tb.innerHTML = rows.map(r => "<tr>" + cols.map(k => {
+      let v = r[k] ?? "";
+      if (linkShot && k === "payment_screenshot" && v)
+        return `<td><a href="${API}/uploads/${esc(v)}" target="_blank" rel="noopener">${esc(v)}</a></td>`;
+      return `<td>${esc(v)}</td>`;
+    }).join("") + "</tr>").join("");
+  }
+  let CACHE = { teams: [], students: [], payments: [] };
+  async function loadResponses() {
+    try {
+      const s = await api("/api/admin/summary");
+      $("stTeams").textContent = s.totals.teams; $("stStudents").textContent = s.totals.students;
+      $("stAmount").textContent = "₹" + Number(s.totals.amount).toLocaleString("en-IN");
+      $("stElig").textContent = s.totals.eligible;
+      $("perEvent").innerHTML = s.perEvent.length
+        ? s.perEvent.map(r => `<div class="evbox${r.teams ? "" : " zero"}${r.old ? " old" : ""}">` +
+            `<b>${esc(r.event)}</b><small>${esc(r.theme || (r.old ? "old name in database" : ""))}</small>` +
+            `<div class="n">${r.teams} <span>TEAM${r.teams === 1 ? "" : "S"}</span> · ${r.students} <span>STUDENT${r.students === 1 ? "" : "S"}</span></div></div>`).join("")
+        : `<p style="color:#6b7280">No events found.</p>`;
+      $("perCollege").innerHTML = s.perCollege.length
+        ? s.perCollege.map(r => `<tr><td>${esc(r.college)}</td><td>${r.teams}</td><td>${r.students}</td><td>₹${Number(r.amount).toLocaleString("en-IN")}</td></tr>`).join("")
+        : `<tr><td colspan="4">No registrations yet.</td></tr>`;
+      for (const t of ["teams", "students", "payments"]) {
+        const j = await api("/api/admin/table?table=" + t + "&limit=5000");
+        CACHE[t] = j.rows;
+      }
+      drawTables();
+      $("apiState").textContent = "";
+    } catch (e) { $("apiState").textContent = e.message; }
+  }
+  function drawTables() {
+    const f = (rows, q) => q ? rows.filter(r => Object.values(r).join(" ").toLowerCase().includes(q.toLowerCase())) : rows;
+    fillTable("tblTeams", f(CACHE.teams, $("qTeams").value),
+      ["team_id","college_name","registration_type","overall_eligible","leader_phone","team_email","no_of_events","no_of_students","total_amount","payment_status","created_at"]);
+    fillTable("tblStudents", f(CACHE.students, $("qStudents").value),
+      ["id","team_id","college_name","team_leader_name","event_name","student_name","phone_number","email_id"]);
+    fillTable("tblPayments", f(CACHE.payments, $("qPayments").value),
+      ["id","team_id","college_name","payment_screenshot","utr_number","no_of_events","no_of_students","total_amount","payment_status","paid_at"], true);
+  }
+  ["qTeams","qStudents","qPayments"].forEach(id => $(id).addEventListener("input", drawTables));
+  $("refreshBtn").onclick = loadResponses;
+  // Fetch-based download (auth header, blob save): avoids popup blockers and
+  // surfaces backend errors inline instead of opening a dead tab.
+  document.querySelectorAll("[data-exp]").forEach(b => b.onclick = async () => {
+    const table = b.dataset.exp, orig = b.textContent;
+    b.disabled = true; b.textContent = "Preparing…";
+    try {
+      const r = await fetch(API + "/api/admin/export?table=" + encodeURIComponent(table), {
+        headers: { "X-Admin-Password": pw.get() }
+      });
+      if (!r.ok) {
+        let msg = "Download failed (" + r.status + ")";
+        try { const j = await r.clone().json(); if (j.error) msg = j.error; } catch (e) { /* not JSON */ }
+        throw new Error(msg);
+      }
+      const blob = await r.blob();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url; a.download = "yen-neethi-" + table + ".csv";
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 5000);
+      $("apiState").textContent = "";
+    } catch (e) {
+      $("apiState").textContent = e.message;
+      alert("CSV download failed: " + e.message);
+    } finally { b.disabled = false; b.textContent = orig; }
+  });
+
+  /* ---------- boot ---------- */
+  async function boot() {
+    try {
+      const c = await api("/api/content");
+      renderAll(c);
+      $("apiState").textContent = "";
+    } catch (e) { $("apiState").textContent = e.message; }
+  }
+  (async () => { await detectApi(); if (await tryLogin(true)) boot(); })();
+})();
+</script>
+</body>
+</html>

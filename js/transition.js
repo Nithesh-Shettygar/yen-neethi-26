@@ -1,4 +1,4 @@
-/* transition.js — pixelate page transition for YEN NEETHI 2K2VI
+/* transition.js — pixelate page transition for YEN NEETHI 2K2VII
    Add inside <head> of EVERY page (home, events, event, registration):
        <script src="js/transition.js"></script>
    Click a link -> screen breaks into big pixels -> new page loads -> pixels dissolve to reveal it.

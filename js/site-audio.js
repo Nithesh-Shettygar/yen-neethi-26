@@ -1,4 +1,4 @@
-/* site-audio.js — background music for YEN NEETHI 2K2VI
+/* site-audio.js — background music for YEN NEETHI 2K2VII
    Keep this file as the FIRST script on every page (loading.html, home.html, events.html, ...).
 
    - Sound is ON by default every time the site is opened.
@@ -12,7 +12,8 @@
   const TIME_KEY = "yn-audio-time";
   const SESSION_KEY = "yn-session";
   const VOLUME = 0.65, FADE_MS = 1200;
-  const SHOW_HINT = true, HINT_TEXT = "TAP ANYWHERE FOR SOUND";
+  // pages with their own "press any key" gate (3d-event.html) set window.YN_NO_SOUND_HINT
+  const SHOW_HINT = !window.YN_NO_SOUND_HINT, HINT_TEXT = "TAP ANYWHERE FOR SOUND";
   const GESTURES = ["pointerdown", "pointerup", "mousedown", "click", "touchstart", "touchend", "keydown"];
   const framed = window.top !== window;
   const isSndBtn = e => !!(e.target && e.target.closest && e.target.closest(".yn-snd"));

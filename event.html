@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Event · YEN NEETHI 2K2VI</title>
+<title>Event · YEN NEETHI 2K2VII</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
   <div class="ghost" id="ghost" aria-hidden="true"></div>
   <div class="wrap" id="app"></div>
 </main>
-<script src="js/events-data.js"></script>
+<script>document.write('<script src="js/events-data.js?v=' + Date.now() + '"><\/script><script src="js/site-content.js?v=' + Date.now() + '"><\/script>');</script>
 <script>
 (() => {
   const app = document.getElementById("app"), E = YN.events;
@@ -26,9 +26,19 @@
       <div class="cta"><a class="btn" href="events.html">BROWSE EVENTS</a></div>`;
     return;
   }
-  document.title = ev.n + " · YEN NEETHI 2K2VI";
+  document.title = ev.n + " · YEN NEETHI 2K2VII";
   document.getElementById("ghost").textContent = ev.n[0];
   const T = YN.tracks[ev.track], prev = E[(i + E.length - 1) % E.length], next = E[(i + 1) % E.length];
+  const EVENT_LOGOS = {
+    "Kingpin of Vice": "Kingpin of Vice.png", "Code City": "Code City.png",
+    "Grand Theft Innovation": "Grand Theft Innovation.png", "Mission: Canvas": "Mission_ Canvas.png",
+    "Pixel Perfect": "Pixel Perfect.png", "The Boss Mode": "The Boss Mode.png",
+    "The Business Syndicate": "The Business Syndicate.png", "Mission Millions": "Mission Millions.png",
+    "Mind The Market": "Mind the Market.png", "The Big Deal": "The Big Deal.png",
+    "BRAND MOSSAIC": "Brand Mossaic.png", "The Lost Heist": "The Lost Heist.png",
+    "Vice City Clash": "Vice City Clash.png", "Brains Logic": "Brains Logic.png",
+    "Vice Vogue": "Vice Vogue.png", "Wanted Frames": "Wanted Frames.png"
+  };
   app.innerHTML = `
     <header class="event-hero">
       <div class="event-hero-art" aria-hidden="true"></div>
@@ -37,6 +47,7 @@
         <h1 class="big">${ev.n}</h1>
         <p class="theme">${ev.t}</p>
       </div>
+      <img class="event-logo-bg" alt="" hidden>
     </header>
 
     <div class="chips">
@@ -51,13 +62,15 @@
     <ol class="rl">${ev.rules.map(r => `<li>${r}</li>`).join("")}</ol>
 
     <h2 class="sh">CONTACT</h2>
-    <div class="cg">${ev.contacts.map(c => `<div class="panel"><small>${c.n}</small><a href="tel:${c.p.replace(/\s/g, "")}">${c.p}</a></div>`).join("")}</div>
+    <div class="cg">${ev.contacts.map(c => `<div class="panel"><small>${c.role || "COORDINATOR"}</small><b class="coord-name">${c.n || ""}</b><a href="tel:${(c.p || "").replace(/\s/g, "")}">${c.p || ""}</a></div>`).join("")}</div>
 
     <div class="cta">
       <a class="btn" href="registration.html?e=${ev.id}">REGISTER NOW</a>
     </div>
     <nav class="nx" aria-label="Other events"><a href="event.html?e=${prev.id}">← ${prev.n}</a><a href="event.html?e=${next.id}">${next.n} →</a></nav>`;
   app.querySelector(".event-hero-art").style.backgroundImage = `url("${YN.eventScene(ev)}")`;
+  const logoFile = EVENT_LOGOS[ev.t];
+  if (logoFile) { const lg = app.querySelector(".event-logo-bg"); lg.src = "assets/logos/" + encodeURI(logoFile); lg.alt = ""; lg.hidden = false; }
 })();
 // nav.js links are written for home.html (#about...). On this page point them back to home.html.
 addEventListener("DOMContentLoaded", () => document.querySelectorAll("#yn-nav a[href^='#'],#yn-menu a[href^='#']")
