@@ -225,19 +225,19 @@
       "min": 3,
       "max": 3,
       "rounds": [
-        "Round 1 \u2014 The Brain Hustle (Theme: Multitasking, Memory & Business Intelligence): Logo Blitz (identify company logos shown for 5 seconds, some partially hidden or modified), Memory Attack (recall 15 objects shown for 20 seconds) and MCQs on management, finance and general knowledge. Duration: 6 minutes.",
-        "Round 2 \u2014 The Idea Factory (Theme: Creativity, Innovation & Marketing): Randomly select three product cards and combine them into one new product with a brand name, tagline, target audience and USP. 5 minutes to prepare, 3 minutes to pitch.",
-        "Round 3 \u2014 The Corporate Detective (Theme: Investigation & Analytical Thinking): Investigate a fictional corporate case from evidence and employee statements (some evidence may be misleading), identify what happened and who was responsible, justify conclusions logically and suggest corrective actions. Preparation 5\u20137 minutes, conclusions within 3 minutes.",
-        "Round 4 \u2014 The Final Rush (Theme: Leadership, Crisis Management & Decision-Making): Revive a struggling company with a virtual budget of \u20b910 lakh across five major business challenges. 4 minutes to plan, 3 minutes to present and defend decisions."
+        "Round 1 — The Brain Hustle (Theme: Multitasking, Memory & Business Intelligence): Logo Blitz (identify company logos shown for 5 seconds, some partially hidden or modified), Memory Attack (recall 15 objects shown for 20 seconds) and MCQs on management, finance and general knowledge. Duration: 6 minutes.",
+        "Round 2 — The Idea Factory (Theme: Creativity, Innovation & Marketing): Randomly select three product cards and combine them into one new product with a brand name, tagline, target audience and USP. 5 minutes to prepare, 3 minutes to pitch.",
+        "Round 3 — The Corporate Detective (Theme: Investigation & Analytical Thinking): Investigate a fictional corporate case from evidence and employee statements (some evidence may be misleading), identify what happened and who was responsible, justify conclusions logically and suggest corrective actions. Preparation 5–7 minutes, conclusions within 3 minutes.",
+        "Round 4 — The Final Rush (Theme: Leadership, Crisis Management & Decision-Making): Revive a struggling company with a virtual budget of ₹10 lakh across five major business challenges. 4 minutes to plan, 3 minutes to present and defend decisions."
       ],
       "about": "Run your crew like a syndicate. Strategy, negotiation and street-smart business calls decide who controls the market.",
       "rules": [
         "Mobile phones and external assistance are not allowed during the rounds.",
-        "Round 1: Logos are shown for 5 seconds and 15 objects for 20 seconds; participants must recall and answer within the time limit \u2014 each correct answer carries marks.",
+        "Round 1: Logos are shown for 5 seconds and 15 objects for 20 seconds; participants must recall and answer within the time limit — each correct answer carries marks.",
         "Round 2: All three randomly selected products must be meaningfully combined into one concept with a brand name, tagline, target audience and USP; teams are encouraged to think creatively.",
-        "Time limits are strict in every round (Round 2: 5 minutes preparation + 3 minutes pitch; Round 3: 5\u20137 minutes preparation + 3 minutes conclusions; Round 4: 4 minutes preparation + 3 minutes presentation) \u2014 exceeding the limit may result in deduction of marks.",
-        "Round 3: Teams must analyse all evidence carefully \u2014 some evidence may be misleading \u2014 and support their conclusions with logical explanations.",
-        "Round 4: Teams must allocate the \u20b910 lakh virtual budget strategically; budget allocation, practicality, adaptability and decision-making will be considered."
+        "Time limits are strict in every round (Round 2: 5 minutes preparation + 3 minutes pitch; Round 3: 5–7 minutes preparation + 3 minutes conclusions; Round 4: 4 minutes preparation + 3 minutes presentation) — exceeding the limit may result in deduction of marks.",
+        "Round 3: Teams must analyse all evidence carefully — some evidence may be misleading — and support their conclusions with logical explanations.",
+        "Round 4: Teams must allocate the ₹10 lakh virtual budget strategically; budget allocation, practicality, adaptability and decision-making will be considered."
       ],
       "faculty": {
         "n": "Dr. Sheetal Sharma",
@@ -359,7 +359,7 @@
       "min": 2,
       "max": 2,
       "rounds": [
-        "Theme given on the spot \u2014 think creatively and make the rangoli"
+        "Theme given on the spot — think creatively and make the rangoli"
       ],
       "about": "Turn brands into art. Build a rangoli-style mosaic around a brand theme handed to you on the spot.",
       "rules": [
@@ -505,7 +505,7 @@
       "rules": [
         "Each team must consist of 4 to 6 members.",
         "Each team must select and present a specific theme.",
-        "The performance duration shall be 3\u20135 minutes.",
+        "The performance duration shall be 3–5 minutes.",
         "Costumes, accessories, props and music must be arranged by the participants.",
         "Music must be submitted to the event coordinators prior to the event.",
         "Participants must be prepared to answer questions related to their theme, styling, concept or general personality.",
@@ -575,7 +575,7 @@
   },
   "settings": {
     "fee": 150,
-    "date": "28 Jan 2027 \u00b7 Time TBA",
+    "date": "28 Jan 2027 · Time TBA",
     "championCore": 5,
     "championGeneral": 3,
     "heroN": "BIZ BYTE",
@@ -583,7 +583,7 @@
     "maxPeople": 12
   },
   "texts": {
-    "registrationLead": "Register as an <b>Individual</b> for a single event, or as a <b>Group</b> chasing the Overall title. Individual entry is any <b>one</b> event with the team size that event needs. Group entry means <b>one</b> core track \u2014 Management or Technical, never both \u2014 General events are open to everyone. For the <b>Overall title</b>: <b>5 events</b> from your core track plus <b>3 General events</b> are mandatory, and only one team per event is allowed. Entry is \u20b9<span id=\"feeTxt\"></span> per person.",
+    "registrationLead": "Register as an <b>Individual</b> for a single event, or as a <b>Group</b> chasing the Overall title. Individual entry is any <b>one</b> event with the team size that event needs. Group entry means <b>one</b> core track — Management or Technical, never both — General events are open to everyone. For the <b>Overall title</b>: <b>5 events</b> from your core track plus <b>3 General events</b> are mandatory, and only one team per event is allowed. Entry is ₹<span id=\"feeTxt\"></span> per person.",
     "registrationRules": [
       [
         "INDIVIDUAL",
@@ -611,7 +611,7 @@
     "footerInstagram": "@yenneethi",
     "footerInstagramUrl": "#",
     "sponsors": {
-      "enabled": true,
+      "enabled": false,
       "heading": "OUR SPONSORS",
       "tiers": [
         {
@@ -677,73 +677,103 @@
     ],
     "contactCards": [
       {
-        "tag": "PRINCIPAL",
+        "tag": "CHIEF PATRON",
+        "name": "Dr. Yenepoya Abdulla Kunhi",
+        "desc": "Hon'ble Chancellor\nYenepoya (Deemed to be University)",
+        "phone": ""
+      },
+      {
+        "tag": "PATRON",
+        "name": "Mr. Mohammed Farhaad Yenepoya",
+        "desc": "Pro Chancellor",
+        "phone": ""
+      },
+      {
+        "tag": "PATRON",
+        "name": "Dr. M. Vijayakumar",
+        "desc": "Pro Chancellor",
+        "phone": ""
+      },
+      {
+        "tag": "PATRON",
+        "name": "Dr. K. S. Gangadhara Somayaji",
+        "desc": "Vice Chancellor",
+        "phone": ""
+      },
+      {
+        "tag": "PATRON",
+        "name": "Dr. Aswini Dutt R",
+        "desc": "Registrar",
+        "phone": ""
+      },
+      {
+        "tag": "ORGANIZING CHAIR",
         "name": "Prof. Jeevan Raj",
         "desc": "Principal - YIASCM\nDean Faculty of Commerce and Management\nYenepoya (Deemed to be University)\nMangaluru",
         "phone": ""
       },
       {
-        "tag": "VICE PRINCIPAL",
+        "tag": "ORGANIZING CO-CHAIR",
         "name": "Prof. Rathnakar Shetty P",
-        "desc": "Vice Principal - YIASCM\nYenepoya (Deemed to be University)\nMangaluru",
+        "desc": "Vice Principal - YIASCM\nDean Faculty of Science\nYenepoya (Deemed to be University)\nMangaluru",
         "phone": ""
       },
       {
-        "tag": "PG COORDINATOR",
+        "tag": "ADVISORY COMMITTEE",
         "name": "Dr. Gayathri Babu J",
-        "desc": "Professor\nDepartment of MBA, YIASCM",
+        "desc": "Professor, PG Coordinator\nDepartment of MBA, YIASCM",
         "phone": ""
       },
       {
-        "tag": "PG COORDINATOR",
+        "tag": "ADVISORY COMMITTEE",
         "name": "Mr. Vasudeva Shenoy U",
-        "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM",
+        "desc": "Assistant Professor, PG Coordinator\nDepartment of Computer Science, YIASCM",
         "phone": ""
       },
       {
-        "tag": "FACULTY COORDINATOR",
+        "tag": "FACULTY CONVENOR",
         "name": "Dr. Ashwini Kundar",
-        "desc": "Assistant Professor, Department of MBA, YIASCM",
+        "desc": "Assistant Professor\nDepartment of MBA, YIASCM",
         "phone": "+91 9986261699"
       },
       {
-        "tag": "FACULTY COORDINATOR",
-        "name": "Mr. Akash S",
-        "desc": "Associate Professor, Department of MBA, YIASCM",
-        "phone": "+91 9342466696"
-      },
-      {
-        "tag": "FACULTY COORDINATOR",
+        "tag": "FACULTY CONVENOR",
         "name": "Ms. Srijana Shet",
-        "desc": "Assistant Professor, Department of Computer Science, YIASCM",
+        "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM",
         "phone": "+91 73530 64071"
       },
       {
-        "tag": "FACULTY COORDINATOR",
+        "tag": "FACULTY CONVENOR",
+        "name": "Mr. Akash S",
+        "desc": "Associate Professor\nDepartment of MBA, YIASCM",
+        "phone": "+91 9342466696"
+      },
+      {
+        "tag": "FACULTY CONVENOR",
         "name": "Ms. Ashwini K Shetty",
-        "desc": "Assistant Professor, Department of Computer Science, YIASCM",
+        "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM",
         "phone": "+91 81051 96052"
       },
       {
-        "tag": "STUDENT COORDINATOR",
-        "name": "Mr. Rithesh H L",
-        "desc": "MBA",
-        "phone": "+91 9353153381"
-      },
-      {
-        "tag": "STUDENT COORDINATOR",
+        "tag": "STUDENT CONVENOR",
         "name": "Mr. Mohammad Ashfan K M",
         "desc": "MBA",
         "phone": "+91 7204204639"
       },
       {
-        "tag": "STUDENT COORDINATOR",
+        "tag": "STUDENT CONVENOR",
         "name": "Mr. Samrdh T Pushpalatha",
         "desc": "MCA",
         "phone": "+91 73060 75880"
       },
       {
-        "tag": "STUDENT COORDINATOR",
+        "tag": "STUDENT CONVENOR",
+        "name": "Mr. Rithesh H L",
+        "desc": "MBA",
+        "phone": "+91 9353153381"
+      },
+      {
+        "tag": "STUDENT CONVENOR",
         "name": "Mr. Sharath",
         "desc": "MCA",
         "phone": "+91 82175 79389"
@@ -812,7 +842,7 @@
       {
         "tag": "THE FEST",
         "title": "YEN NEETHI 2K2VII",
-        "text": "<b>YEN-NEETHI 2K27</b> is YIASCM\u2019s flagship intercollegiate fest for postgraduate students, bringing together strategy, technical innovation, and healthy competition under one roof. Featuring <b>16 dynamic events</b>, the fest offers <b>5 Management</b>, <b>5 Technical</b>, and <b>6 General events</b> designed to test both domain expertise and all-around versatility. To ensure a well-rounded challenge, Management participants compete across Management and General events, while Technical participants take on Technical and General events\u2014creating an exciting arena where future leaders and innovators showcase their skills and vie for top honors."
+        "text": "<b>YEN-NEETHI 2K27</b> is YIASCM’s flagship intercollegiate fest for postgraduate students, bringing together strategy, technical innovation, and healthy competition under one roof. Featuring <b>16 dynamic events</b>, the fest offers <b>5 Management</b>, <b>5 Technical</b>, and <b>6 General events</b> designed to test both domain expertise and all-around versatility. To ensure a well-rounded challenge, Management participants compete across Management and General events, while Technical participants take on Technical and General events—creating an exciting arena where future leaders and innovators showcase their skills and vie for top honors."
       },
       {
         "tag": "THE CAMPUS",
@@ -827,7 +857,7 @@
       },
       {
         "t": "REGISTRATION & FEE",
-        "d": "Register by <b>20th January 2027</b> with a participation fee of <b>\u20b9150 per student</b>."
+        "d": "Register by <b>20th January 2027</b> with a participation fee of <b>₹150 per student</b>."
       },
       {
         "t": "REPORTING & VERIFICATION",
@@ -843,7 +873,7 @@
       },
       {
         "t": "OVERALL CHAMPIONSHIP ELIGIBILITY",
-        "d": "The fest features two tracks\u2014to qualify for the <b>Management Track</b> overall championship, colleges must compete in all <b>5 Management and 3 General events</b>; for the <b>Technical Track</b>, colleges must compete in all <b>5 Technical and 3 General events</b>."
+        "d": "The fest features two tracks—to qualify for the <b>Management Track</b> overall championship, colleges must compete in all <b>5 Management and 3 General events</b>; for the <b>Technical Track</b>, colleges must compete in all <b>5 Technical and 3 General events</b>."
       },
       {
         "t": "AUTHORITY & DECISIONS",

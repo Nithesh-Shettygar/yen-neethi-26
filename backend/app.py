@@ -312,7 +312,7 @@ ADMIN_PASSWORD = os.environ.get("YN_ADMIN_PASSWORD", "admin123")
 BACKEND_DIR = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(BACKEND_DIR)
 CONTENT_FILE = os.path.join(BACKEND_DIR, "site_content.json")
-EVENTS_DATA_JS = os.path.join(REPO_ROOT, "js", "events-data.js")
+EVENTS_DATA_JS = os.path.join(REPO_ROOT, "js", "main.js")  # events-data section lives at the top of the single JS bundle
 IMAGE_EXT = {"png", "jpg", "jpeg", "webp", "gif", "svg", "avif"}
 # admin image slot -> repo-relative file (extension follows the uploaded file)
 IMAGE_SLOTS = {
@@ -356,18 +356,23 @@ DEFAULT_CONTENT = {
         "footerInstagram": "@yenneethi",
         "footerInstagramUrl": "#",
         "contactCards": [
-            {"tag": "PRINCIPAL", "name": "Prof. Jeevan Raj", "desc": "Principal - YIASCM\nDean Faculty of Commerce and Management\nYenepoya (Deemed to be University)\nMangaluru", "phone": ""},
-            {"tag": "VICE PRINCIPAL", "name": "Prof. Rathnakar Shetty P", "desc": "Vice Principal - YIASCM\nYenepoya (Deemed to be University)\nMangaluru", "phone": ""},
-            {"tag": "PG COORDINATOR", "name": "Dr. Gayathri Babu J", "desc": "Professor\nDepartment of MBA, YIASCM", "phone": ""},
-            {"tag": "PG COORDINATOR", "name": "Mr. Vasudeva Shenoy U", "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM", "phone": ""},
-            {"tag": "FACULTY COORDINATOR", "name": "Dr. Ashwini Kundar", "desc": "Assistant Professor, Department of MBA, YIASCM", "phone": "+91 9986261699"},
-            {"tag": "FACULTY COORDINATOR", "name": "Mr. Akash S", "desc": "Associate Professor, Department of MBA, YIASCM", "phone": "+91 9342466696"},
-            {"tag": "FACULTY COORDINATOR", "name": "Ms. Srijana Shet", "desc": "Assistant Professor, Department of Computer Science, YIASCM", "phone": "+91 73530 64071"},
-            {"tag": "FACULTY COORDINATOR", "name": "Ms. Ashwini K Shetty", "desc": "Assistant Professor, Department of Computer Science, YIASCM", "phone": "+91 81051 96052"},
-            {"tag": "STUDENT COORDINATOR", "name": "Mr. Rithesh H L", "desc": "MBA", "phone": "+91 9353153381"},
-            {"tag": "STUDENT COORDINATOR", "name": "Mr. Mohammad Ashfan K M", "desc": "MBA", "phone": "+91 7204204639"},
-            {"tag": "STUDENT COORDINATOR", "name": "Mr. Samrdh T Pushpalatha", "desc": "MCA", "phone": "+91 73060 75880"},
-            {"tag": "STUDENT COORDINATOR", "name": "Mr. Sharath", "desc": "MCA", "phone": "+91 82175 79389"},
+            {"tag": "CHIEF PATRON", "name": "Dr. Yenepoya Abdulla Kunhi", "desc": "Hon'ble Chancellor\nYenepoya (Deemed to be University)", "phone": ""},
+            {"tag": "PATRON", "name": "Mr. Mohammed Farhaad Yenepoya", "desc": "Pro Chancellor", "phone": ""},
+            {"tag": "PATRON", "name": "Dr. M. Vijayakumar", "desc": "Pro Chancellor", "phone": ""},
+            {"tag": "PATRON", "name": "Dr. K. S. Gangadhara Somayaji", "desc": "Vice Chancellor", "phone": ""},
+            {"tag": "PATRON", "name": "Dr. Aswini Dutt R", "desc": "Registrar", "phone": ""},
+            {"tag": "ORGANIZING CHAIR", "name": "Prof. Jeevan Raj", "desc": "Principal - YIASCM\nDean Faculty of Commerce and Management\nYenepoya (Deemed to be University)\nMangaluru", "phone": ""},
+            {"tag": "ORGANIZING CO-CHAIR", "name": "Prof. Rathnakar Shetty P", "desc": "Vice Principal - YIASCM\nDean Faculty of Science\nYenepoya (Deemed to be University)\nMangaluru", "phone": ""},
+            {"tag": "ADVISORY COMMITTEE", "name": "Dr. Gayathri Babu J", "desc": "Professor, PG Coordinator\nDepartment of MBA, YIASCM", "phone": ""},
+            {"tag": "ADVISORY COMMITTEE", "name": "Mr. Vasudeva Shenoy U", "desc": "Assistant Professor, PG Coordinator\nDepartment of Computer Science, YIASCM", "phone": ""},
+            {"tag": "FACULTY CONVENOR", "name": "Dr. Ashwini Kundar", "desc": "Assistant Professor\nDepartment of MBA, YIASCM", "phone": "+91 9986261699"},
+            {"tag": "FACULTY CONVENOR", "name": "Ms. Srijana Shet", "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM", "phone": "+91 73530 64071"},
+            {"tag": "FACULTY CONVENOR", "name": "Mr. Akash S", "desc": "Associate Professor\nDepartment of MBA, YIASCM", "phone": "+91 9342466696"},
+            {"tag": "FACULTY CONVENOR", "name": "Ms. Ashwini K Shetty", "desc": "Assistant Professor\nDepartment of Computer Science, YIASCM", "phone": "+91 81051 96052"},
+            {"tag": "STUDENT CONVENOR", "name": "Mr. Mohammad Ashfan K M", "desc": "MBA", "phone": "+91 7204204639"},
+            {"tag": "STUDENT CONVENOR", "name": "Mr. Samrdh T Pushpalatha", "desc": "MCA", "phone": "+91 73060 75880"},
+            {"tag": "STUDENT CONVENOR", "name": "Mr. Rithesh H L", "desc": "MBA", "phone": "+91 9353153381"},
+            {"tag": "STUDENT CONVENOR", "name": "Mr. Sharath", "desc": "MCA", "phone": "+91 82175 79389"},
             {"tag": "ORGANIZING COMMITTEE", "name": "Mr. Jishnu A J", "desc": "MBA", "phone": "+91 73562 66763"},
             {"tag": "ORGANIZING COMMITTEE", "name": "Mr. Mohammed Althaf Boss", "desc": "MBA", "phone": "+91 98468 95273"},
             {"tag": "ORGANIZING COMMITTEE", "name": "Mr. Shrujan P R", "desc": "MBA", "phone": "+91 91138 96306"},
@@ -409,7 +414,7 @@ DEFAULT_CONTENT = {
     "events": [],
 }
 
-# Seed default events from js/events-data.js so admin starts with the live lineup.
+# Seed default events from the events-data section of js/main.js so admin starts with the live lineup.
 # Handles both the old 8-field rows and the extended 14-field rows with coordinators:
 # [track, name, theme, min, max, rounds, about, rules, facN, facP, s1n, s1p, s2n, s2p]
 _DEFAULT_EVENTS_SEEDED = False
@@ -488,11 +493,11 @@ def _js_str(s):
 
 
 def rewrite_events_data_js(content):
-    """Persist admin event/phone/fee edits into js/events-data.js so every page picks them up."""
+    """Persist admin event/phone/fee edits into the events-data section of js/main.js so every page picks them up."""
     try:
         src = open(EVENTS_DATA_JS, encoding="utf-8").read()
     except OSError as err:
-        return False, f"events-data.js not found: {err}"
+        return False, f"main.js not found: {err}"
     s = content["settings"]
     src, n1 = re.subn(r"const FEE = \d+, CHAMPION_CORE = \d+, CHAMPION_GENERAL = \d+, MAX_PEOPLE = \d+;",
                       f"const FEE = {int(s['fee'])}, CHAMPION_CORE = {int(s['championCore'])}, "
@@ -517,7 +522,7 @@ def rewrite_events_data_js(content):
     d_block = "  const D = [\n    " + ",\n    ".join(d_rows) + ",\n  ];"
     src, n5 = re.subn(r"  const D = \[.*?\n  \];", d_block, src, flags=re.S)
     if min(n1, n2, n3, n4, n5) < 1:
-        return False, "events-data.js format changed — could not rewrite it."
+        return False, "events-data section format changed — could not rewrite main.js."
     open(EVENTS_DATA_JS, "w", encoding="utf-8").write(src)
     return True, ""
 
